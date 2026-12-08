@@ -79,6 +79,48 @@ def main():
             "total_volume_fp": round(d["vol"], 1),
         })
 
+    # ---- non-lookahead 24h-prior analysis (previous_price_c) ----
+    # AUDIT-FIX 2026-12-08: `last_price_c` suffers from asymmetric in-play
+    # censoring (dead parlays stop trading at mid-prices while live winners
+    # trade up to 95c+), which inflates mid-band NO settle rates (+14pp mirage
+    # vs ~+1-2pp true pre-game edge). Always publish `by_previous_price_bucket`
+    # alongside `by_price_bucket` with an explicit methodology warning.
+    prev_buckets = collections.defaultdict(lambda: {"n": 0, "no_wins": 0, "vol": 0.0, "sum_p": 0.0})
+    for r in rows:
+        pp = r.get("previous_price_c")
+        if pp is None:
+            continue
+        try:
+            pp = float(pp)
+        except Exception:
+            continue
+        if pp <= 0.0 or pp >= 100.0:
+            continue
+        b = int(pp // 10) * 10
+        key = f"{b:02d}-{b+10:02d}"
+        d = prev_buckets[key]
+        d["n"] += 1
+        d["sum_p"] += pp / 100.0
+        if str(r.get("result")).lower() == "no":
+            d["no_wins"] += 1
+        d["vol"] += float(r.get("volume_fp") or 0)
+
+    prev_analysis = []
+    for key in sorted(prev_buckets, key=lambda x: int(x.split("-")[0])):
+        d = prev_buckets[key]
+        if d["n"] < 30:
+            continue
+        no_rate = d["no_wins"] / d["n"]
+        avg_yes = d["sum_p"] / d["n"]
+        prev_analysis.append({
+            "price_bucket_c": key,
+            "n_markets": d["n"],
+            "avg_yes_price": round(avg_yes, 4),
+            "no_settle_rate": round(no_rate, 4),
+            "raw_no_edge": round(no_rate - (1.0 - avg_yes), 4),
+            "total_volume_fp": round(d["vol"], 1),
+        })
+
     # summary stats (empty-corpus safe: no min/max over empty sets, no /0)
     n_total = len(rows)
     no_total = sum(1 for r in rows if str(r.get("result")).lower() == "no")
@@ -91,12 +133,26 @@ def main():
         "date_range": [min(dates), max(dates)] if dates else ["?", "?"],
         "overall_no_rate": round(no_total / n_total, 4) if n_total else 0.0,
         "total_volume_fp": round(sum(float(r.get("volume_fp") or 0) for r in rows), 1),
+        "methodology_warning": (
+            "by_price_bucket uses last_price_c, which has asymmetric in-play censoring "
+            "on short-lived parlays (busted parlays stop trading mid-range while winners "
+            "trade to 95c+). Use by_previous_price_bucket or live pre-trade quote logs "
+            "for strategy calibration."
+        ),
         "ai_disclosure": "Compiled by an autonomous AI agent (Hermes) from publicly "
                          "settled Kalshi market data. Not financial advice.",
     }
 
     with open(os.path.join(DATA, "favorite_longshot_analysis.json"), "w") as f:
-        json.dump({"summary": summary, "by_price_bucket": analysis}, f, indent=2)
+        json.dump(
+            {
+                "summary": summary,
+                "by_price_bucket": analysis,
+                "by_previous_price_bucket": prev_analysis,
+            },
+            f,
+            indent=2,
+        )
 
     # ---- dataset README ----
     readme = f"""# Kalshi Settled-Markets Dataset (AI-disclosed)
