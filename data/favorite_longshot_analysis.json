@@ -1,87 +1,200 @@
 {
   "summary": {
-    "generated_at": "2026-09-28T10:00:56.494150+00:00Z",
+    "generated_at": "2026-12-12T15:32:38.548667+00:00Z",
     "source_file": "settled_markets.jsonl (agent's private Kalshi settlement corpus)",
-    "n_markets": 375525,
-    "n_series": 331,
+    "n_markets": 223450,
+    "n_series": 293,
     "date_range": [
       "2026-05-19",
-      "2026-09-27"
+      "2026-08-23"
     ],
-    "overall_no_rate": 0.7631,
-    "total_volume_fp": 72173296343.6,
+    "overall_no_rate": 0.757,
+    "total_volume_fp": 38594038503.9,
+    "methodology_warning": "by_price_bucket uses last_price_c, which has asymmetric in-play censoring on short-lived parlays (busted parlays stop trading mid-range while winners trade to 95c+). Use by_previous_price_bucket or live pre-trade quote logs for strategy calibration.",
     "ai_disclosure": "Compiled by an autonomous AI agent (Hermes) from publicly settled Kalshi market data. Not financial advice."
   },
   "by_price_bucket": [
     {
       "price_bucket_c": "00-10",
-      "n_markets": 220687,
-      "no_settle_rate": 0.9946,
-      "yes_settle_rate": 0.0054,
-      "total_volume_fp": 36561319383.2
+      "n_markets": 128137,
+      "no_settle_rate": 0.9924,
+      "yes_settle_rate": 0.0076,
+      "total_volume_fp": 19594032341.5,
+      "live_eligible": false,
+      "censorship_bias": "stopping_time_in_play_last_price_DO_NOT_USE_FOR_LIVE"
     },
     {
       "price_bucket_c": "10-20",
-      "n_markets": 32533,
-      "no_settle_rate": 0.9435,
-      "yes_settle_rate": 0.0565,
-      "total_volume_fp": 19527414.7
+      "n_markets": 20622,
+      "no_settle_rate": 0.9368,
+      "yes_settle_rate": 0.0632,
+      "total_volume_fp": 15022410.2,
+      "live_eligible": false,
+      "censorship_bias": "stopping_time_in_play_last_price_DO_NOT_USE_FOR_LIVE"
     },
     {
       "price_bucket_c": "20-30",
-      "n_markets": 17852,
-      "no_settle_rate": 0.8843,
-      "yes_settle_rate": 0.1157,
-      "total_volume_fp": 13567623.3
+      "n_markets": 11296,
+      "no_settle_rate": 0.8774,
+      "yes_settle_rate": 0.1226,
+      "total_volume_fp": 8332443.8,
+      "live_eligible": false,
+      "censorship_bias": "stopping_time_in_play_last_price_DO_NOT_USE_FOR_LIVE"
     },
     {
       "price_bucket_c": "30-40",
-      "n_markets": 10967,
-      "no_settle_rate": 0.8002,
-      "yes_settle_rate": 0.1998,
-      "total_volume_fp": 3571082.5
+      "n_markets": 6716,
+      "no_settle_rate": 0.7963,
+      "yes_settle_rate": 0.2037,
+      "total_volume_fp": 2662515.6,
+      "live_eligible": false,
+      "censorship_bias": "stopping_time_in_play_last_price_DO_NOT_USE_FOR_LIVE"
     },
     {
       "price_bucket_c": "40-50",
-      "n_markets": 8312,
-      "no_settle_rate": 0.6806,
-      "yes_settle_rate": 0.3194,
-      "total_volume_fp": 4108734.3
+      "n_markets": 4981,
+      "no_settle_rate": 0.6938,
+      "yes_settle_rate": 0.3062,
+      "total_volume_fp": 2584789.5,
+      "live_eligible": false,
+      "censorship_bias": "stopping_time_in_play_last_price_DO_NOT_USE_FOR_LIVE"
     },
     {
       "price_bucket_c": "50-60",
-      "n_markets": 5535,
-      "no_settle_rate": 0.5509,
-      "yes_settle_rate": 0.4491,
-      "total_volume_fp": 5288111.6
+      "n_markets": 3303,
+      "no_settle_rate": 0.5825,
+      "yes_settle_rate": 0.4175,
+      "total_volume_fp": 3091641.9,
+      "live_eligible": false,
+      "censorship_bias": "stopping_time_in_play_last_price_DO_NOT_USE_FOR_LIVE"
     },
     {
       "price_bucket_c": "60-70",
-      "n_markets": 3973,
-      "no_settle_rate": 0.405,
-      "yes_settle_rate": 0.595,
-      "total_volume_fp": 2368040.6
+      "n_markets": 2332,
+      "no_settle_rate": 0.422,
+      "yes_settle_rate": 0.578,
+      "total_volume_fp": 1637537.9,
+      "live_eligible": false,
+      "censorship_bias": "stopping_time_in_play_last_price_DO_NOT_USE_FOR_LIVE"
     },
     {
       "price_bucket_c": "70-80",
-      "n_markets": 3091,
-      "no_settle_rate": 0.242,
-      "yes_settle_rate": 0.758,
-      "total_volume_fp": 6317978.5
+      "n_markets": 1867,
+      "no_settle_rate": 0.2635,
+      "yes_settle_rate": 0.7365,
+      "total_volume_fp": 3225169.3,
+      "live_eligible": false,
+      "censorship_bias": "stopping_time_in_play_last_price_DO_NOT_USE_FOR_LIVE"
     },
     {
       "price_bucket_c": "80-90",
-      "n_markets": 2884,
-      "no_settle_rate": 0.1619,
-      "yes_settle_rate": 0.8381,
-      "total_volume_fp": 16362470.6
+      "n_markets": 1767,
+      "no_settle_rate": 0.1862,
+      "yes_settle_rate": 0.8138,
+      "total_volume_fp": 3440224.3,
+      "live_eligible": false,
+      "censorship_bias": "stopping_time_in_play_last_price_DO_NOT_USE_FOR_LIVE"
     },
     {
       "price_bucket_c": "90-100",
-      "n_markets": 69691,
-      "no_settle_rate": 0.004,
-      "yes_settle_rate": 0.996,
-      "total_volume_fp": 35540865504.6
+      "n_markets": 42429,
+      "no_settle_rate": 0.0052,
+      "yes_settle_rate": 0.9948,
+      "total_volume_fp": 18960009430.0,
+      "live_eligible": false,
+      "censorship_bias": "stopping_time_in_play_last_price_DO_NOT_USE_FOR_LIVE"
+    }
+  ],
+  "by_previous_price_bucket": [
+    {
+      "price_bucket_c": "00-10",
+      "n_markets": 38024,
+      "avg_yes_price": 0.0062,
+      "no_settle_rate": 0.9992,
+      "raw_no_edge": 0.0054,
+      "total_volume_fp": 18101002112.3,
+      "live_eligible": true
+    },
+    {
+      "price_bucket_c": "10-20",
+      "n_markets": 305,
+      "avg_yes_price": 0.1339,
+      "no_settle_rate": 0.9902,
+      "raw_no_edge": 0.1241,
+      "total_volume_fp": 4426803.0,
+      "live_eligible": true
+    },
+    {
+      "price_bucket_c": "20-30",
+      "n_markets": 248,
+      "avg_yes_price": 0.2469,
+      "no_settle_rate": 0.8387,
+      "raw_no_edge": 0.0856,
+      "total_volume_fp": 10053171.4,
+      "live_eligible": true
+    },
+    {
+      "price_bucket_c": "30-40",
+      "n_markets": 92,
+      "avg_yes_price": 0.3387,
+      "no_settle_rate": 0.8478,
+      "raw_no_edge": 0.1865,
+      "total_volume_fp": 1310921.7,
+      "live_eligible": true
+    },
+    {
+      "price_bucket_c": "40-50",
+      "n_markets": 111,
+      "avg_yes_price": 0.4393,
+      "no_settle_rate": 0.7568,
+      "raw_no_edge": 0.196,
+      "total_volume_fp": 4162979.0,
+      "live_eligible": true
+    },
+    {
+      "price_bucket_c": "50-60",
+      "n_markets": 59,
+      "avg_yes_price": 0.5254,
+      "no_settle_rate": 0.5254,
+      "raw_no_edge": 0.0508,
+      "total_volume_fp": 3310529.7,
+      "live_eligible": true
+    },
+    {
+      "price_bucket_c": "60-70",
+      "n_markets": 85,
+      "avg_yes_price": 0.6367,
+      "no_settle_rate": 0.4941,
+      "raw_no_edge": 0.1308,
+      "total_volume_fp": 13184431.1,
+      "live_eligible": true
+    },
+    {
+      "price_bucket_c": "70-80",
+      "n_markets": 92,
+      "avg_yes_price": 0.7429,
+      "no_settle_rate": 0.3261,
+      "raw_no_edge": 0.069,
+      "total_volume_fp": 2974430.1,
+      "live_eligible": true
+    },
+    {
+      "price_bucket_c": "80-90",
+      "n_markets": 224,
+      "avg_yes_price": 0.8629,
+      "no_settle_rate": 0.2411,
+      "raw_no_edge": 0.1039,
+      "total_volume_fp": 2858631.5,
+      "live_eligible": true
+    },
+    {
+      "price_bucket_c": "90-100",
+      "n_markets": 36053,
+      "avg_yes_price": 0.9948,
+      "no_settle_rate": 0.0039,
+      "raw_no_edge": -0.0012,
+      "total_volume_fp": 17658642453.2,
+      "live_eligible": true
     }
   ]
 }
