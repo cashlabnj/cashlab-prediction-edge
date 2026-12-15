@@ -6,20 +6,14 @@ cd "$(dirname "$0")"
 python3 scorecard/build_scorecard.py
 python3 dataset/build_dataset.py
 python3 content/build_content.py
-# GitHub Pages for this repo serves /docs on main ONLY, so every artifact the
-# public site references must live under docs/. Copies happen after ALL builds
-# so we never publish a stale file.
-mkdir -p docs
-cp scorecard/dist/scorecard.html docs/index.html
-cp scorecard/dist/trades.json scorecard/dist/trades.csv docs/
-cp data/DATASET.md docs/DATASET.md
+# GitHub Pages for this repo serves /docs on main ONLY; build_scorecard.py and
+# build_dataset.py now write directly into docs/index.html, docs/trades.{json,csv},
+# and docs/DATASET.md (eliminating duplicate scorecard/dist/* and data/DATASET.md).
 # NOTE: data/settled_markets.csv (~42MB) is gitignored and intentionally NOT
 # added here. One-time migration (run manually, not from this script):
 #   git rm --cached data/settled_markets.csv
 echo "NOTE: data/settled_markets.csv is gitignored; if still tracked, run: git rm --cached data/settled_markets.csv" >&2
-git add docs/ scorecard/dist/scorecard.html \
-        scorecard/dist/trades.json scorecard/dist/trades.csv \
-        data/DATASET.md data/favorite_longshot_analysis.json content/
+git add docs/ data/favorite_longshot_analysis.json content/
 if git diff --cached --quiet; then
   echo "NO_CHANGES"
   exit 0

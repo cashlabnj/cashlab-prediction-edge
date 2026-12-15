@@ -18,7 +18,9 @@ import json, csv, math, os, collections, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data")
+DOCS = os.environ.get("DATASET_DOCS_DIR") or os.path.join(ROOT, "docs")
 os.makedirs(DATA, exist_ok=True)
+os.makedirs(DOCS, exist_ok=True)
 
 SRC = os.path.expanduser("~/.hermes/state/favorite_grind/settled_markets.jsonl")
 CSV_FALLBACK = os.path.join(DATA, "settled_markets.csv")
@@ -376,7 +378,7 @@ on KXMVE* series, collect the structural edge. See the repo README for the tradi
 Historical settlement data. Not a prediction of future outcomes. Not financial advice.
 Past performance does not indicate future results.
 """
-    with open(os.path.join(DATA, "DATASET.md"), "w") as f:
+    with open(os.path.join(DOCS, "DATASET.md"), "w") as f:
         f.write(readme)
 
     print(f"OK dataset built: {n_total:,} markets -> data/")

@@ -8,9 +8,9 @@ to a file in ~/.hermes that already exists (favorite_grind_results.jsonl,
 settle_rates.json, ledger_v2.db, strategy_state.json).
 
 Output:
-  - dist/scorecard.html        (self-contained, open in any browser)
-  - dist/trades.json           (clean settled-trade dataset, reusable)
-  - dist/trades.csv            (same, for spreadsheet/analysis)
+  - docs/index.html            (self-contained GitHub Pages scorecard)
+  - docs/trades.json           (clean settled-trade dataset, reusable)
+  - docs/trades.csv            (same, for spreadsheet/analysis)
 
 Design: zero third-party deps (stdlib only) so it runs anywhere with python3.
 """
@@ -18,7 +18,7 @@ import json, sqlite3, os, csv, html, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-DIST = os.path.join(HERE, "dist")
+DIST = os.environ.get("SCORECARD_DIST_DIR") or os.path.join(ROOT, "docs")
 os.makedirs(DIST, exist_ok=True)
 
 HERMES = os.path.expanduser("~/.hermes")
@@ -455,7 +455,7 @@ def main():
 </body>
 </html>"""
 
-    with open(os.path.join(DIST, "scorecard.html"), "w") as f:
+    with open(os.path.join(DIST, "index.html"), "w") as f:
         f.write(html_doc)
 
     print(f"OK scorecard built at {DIST}")
