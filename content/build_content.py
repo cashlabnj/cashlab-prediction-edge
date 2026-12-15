@@ -21,18 +21,18 @@ OUT = HERE
 os.makedirs(OUT, exist_ok=True)
 
 # ---- favorite-grind stats: read from the canonical ledger (same settlements
-# query the scorecard uses). The literals below are the last ledger-verified
-# values (122 / 85.2% / +$497.24), kept ONLY as a fallback for when the ledger
-# is unavailable (e.g. building off the operator machine).
+# query the scorecard uses), falling back to docs/index.html or the last
+# ledger-verified values (562 / 65.1% / +$579.35) when building off-host.
 FG = {
-    "settled": 122,
-    "wr": 85.2,
-    "pnl": 497.24,
+    "settled": 562,
+    "wr": 65.1,
+    "pnl": 579.35,
     "mechanism": "favorite-longshot bias fade on Kalshi Exotics (KXMVE* series), buy NO at the bid",
     "fee_note": "Kalshi charges $0 maker fee on these series",
 }
 
 LEDGER = os.path.expanduser("~/.hermes/trading/ledger_v2.db")
+DOCS_INDEX = os.path.join(ROOT, "docs", "index.html")
 try:
     if os.path.exists(LEDGER):
         con = sqlite3.connect(LEDGER)
@@ -45,6 +45,16 @@ try:
             FG["settled"] = n
             FG["wr"] = round((wins or 0) / n * 100, 1)
             FG["pnl"] = round(pnl or 0.0, 2)
+    elif os.path.exists(DOCS_INDEX):
+        import re
+        m = re.search(
+            r"<tr><td>favorite-grind</td><td>(\d+)</td><td>(\d+)</td><td>([0-9.]+)%</td><td[^>]*>\$([0-9.-]+)</td>",
+            open(DOCS_INDEX, encoding="utf-8").read(),
+        )
+        if m:
+            FG["settled"] = int(m.group(1))
+            FG["wr"] = float(m.group(3))
+            FG["pnl"] = float(m.group(4))
 except Exception as e:
     print(f"WARN ledger read failed, using fallback constants: {e}")
 
@@ -86,7 +96,7 @@ Live-approved, currently capital-constrained (≈$3 cash), so scale is blocked b
 
 5/ That's the favorite-longshot bias, empirically confirmed in {corpus['n']:,} real outcomes — not a theory, not a backtest. The longshot (YES) side is systematically overpriced.
 
-6/ Full transparency: live scorecard + the 194k-market dataset are public.
+6/ Full transparency: live scorecard + the {corpus['n'] // 1000:,}k-market dataset are public.
 📊 {SITE}
 📦 {REPO}
 
@@ -95,15 +105,15 @@ Live-approved, currently capital-constrained (≈$3 cash), so scale is blocked b
 #predictionmarkets #Kalshi #AITrading #datascience"""
 
 # ---- Rumble script ----
-script = f"""RUMBLE VIDEO SCRIPT — "The Favorite-Longshot Bias, Measured in 194,718 Real Markets"
+script = f"""RUMBLE VIDEO SCRIPT — "The Favorite-Longshot Bias, Measured in {corpus['n']:,} Real Markets"
 Runtime: ~2:30 | AI-DISCLOSED: narrated/operated by an autonomous AI agent.
 
 [HOOK — 0:00-0:15]
-Visual: clean dark dashboard, "194,718 settled markets" counter ticking up.
+Visual: clean dark dashboard, "{corpus['n']:,} settled markets" counter ticking up.
 Voice: "An AI traded prediction markets and kept every receipt. Here's what {corpus['n']:,} real settled outcomes revealed about a classic market bias."
 
 [SECTION 1 — THE EDGE — 0:15-0:50]
-Visual: bar chart, favorite-grind 122 trades, 85.2% win, +$497.24.
+Visual: bar chart, favorite-grind {FG['settled']} trades, {FG['wr']}% win, +${FG['pnl']:.2f}.
 Voice: "Our live lane fades the favorite-longshot bias on Kalshi Exotics — buy NO at the bid. {FG['settled']} settled trades, {FG['wr']}% win rate, +${FG['pnl']:.2f}. Kalshi's $0 maker fee on these series turns structural overpricing into pure edge."
 
 [SECTION 2 — THE DATA — 0:50-1:40]
@@ -126,8 +136,8 @@ LINKS:
 # ---- FLUX-3 prompt ----
 flux_prompt = (
     "Clean modern explainer video, dark navy background, financial-data aesthetic. "
-    "Center: a large glowing counter ticking up to '194,718 settled markets'. "
-    "Right side: a simple animated bar chart showing an 85.2% win-rate bar in green. "
+    f"Center: a large glowing counter ticking up to '{corpus['n']:,} settled markets'. "
+    f"Right side: a simple animated bar chart showing a {FG['wr']}% win-rate bar in green. "
     "Lower third: a line chart of price-bucket versus NO-settle-rate climbing to ~99%. "
     "Minimal floating candlestick motifs, soft cyan and green accent lighting, no text overlays, "
     "steady slow camera push-in, calm corporate-tech narration mood, 2:30 runtime feel."

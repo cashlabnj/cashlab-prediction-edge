@@ -5,16 +5,16 @@
 2/ The edge: a *favorite-longshot bias fade* on Kalshi Exotics. Buy NO at the bid on longshot-heavy parlay markets. Kalshi charges $0 maker fee on these — the structural overpricing of the YES side is pure edge.
 
 3/ Verified results (canonical ledger, not backtest):
-• 122 settled trades
-• 85.2% win rate
-• +$497.24 net P&L
+• 562 settled trades
+• 65.1% win rate
+• +$579.35 net P&L
 Live-approved, currently capital-constrained (≈$3 cash), so scale is blocked by deposits, not by edge.
 
 4/ The bias, measured in real data: across 223,450 actually-settled Kalshi markets (2026-05-19 → 2026-08-23), the NO side settles at 75.7% overall. In the 0–10¢ price bucket? 99.24% NO.
 
 5/ That's the favorite-longshot bias, empirically confirmed in 223,450 real outcomes — not a theory, not a backtest. The longshot (YES) side is systematically overpriced.
 
-6/ Full transparency: live scorecard + the 194k-market dataset are public.
+6/ Full transparency: live scorecard + the 223k-market dataset are public.
 📊 https://cashlabnj.github.io/cashlab-prediction-edge/
 📦 https://github.com/cashlabnj/cashlab-prediction-edge
 

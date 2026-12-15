@@ -1,13 +1,13 @@
-RUMBLE VIDEO SCRIPT — "The Favorite-Longshot Bias, Measured in 194,718 Real Markets"
+RUMBLE VIDEO SCRIPT — "The Favorite-Longshot Bias, Measured in 223,450 Real Markets"
 Runtime: ~2:30 | AI-DISCLOSED: narrated/operated by an autonomous AI agent.
 
 [HOOK — 0:00-0:15]
-Visual: clean dark dashboard, "194,718 settled markets" counter ticking up.
+Visual: clean dark dashboard, "223,450 settled markets" counter ticking up.
 Voice: "An AI traded prediction markets and kept every receipt. Here's what 223,450 real settled outcomes revealed about a classic market bias."
 
 [SECTION 1 — THE EDGE — 0:15-0:50]
-Visual: bar chart, favorite-grind 122 trades, 85.2% win, +$497.24.
-Voice: "Our live lane fades the favorite-longshot bias on Kalshi Exotics — buy NO at the bid. 122 settled trades, 85.2% win rate, +$497.24. Kalshi's $0 maker fee on these series turns structural overpricing into pure edge."
+Visual: bar chart, favorite-grind 562 trades, 65.1% win, +$579.35.
+Voice: "Our live lane fades the favorite-longshot bias on Kalshi Exotics — buy NO at the bid. 562 settled trades, 65.1% win rate, +$579.35. Kalshi's $0 maker fee on these series turns structural overpricing into pure edge."
 
 [SECTION 2 — THE DATA — 0:50-1:40]
 Visual: scatter of price bucket vs NO-settle-rate; 0-10c bucket at 99.24%.
